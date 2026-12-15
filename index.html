@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhajin Bhutan | Redesign Concept Demo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Redesign concept demo for Jhajin Bhutan Tours & Treks (Est. 1991): transparent $100 SDF calculator, fixed itineraries, bilingual EN/中文 support & instant WhatsApp/WeChat inquiry.">
+  <meta property="og:title" content="Jhajin Bhutan | Redesign Concept Demo">
+  <meta property="og:description" content="Interactive redesign concept: $100 SDF cost estimator, fixed Tiger's Nest itineraries, 1991 legacy trust section & EN/中文 bilingual switch.">
+  <meta property="og:image" content="https://jhajinbhutan.com/wp-content/uploads/2026/02/Bhutan-main-2025-1536x884-1.webp">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --bg-alt: #F2EDE2;
+      --surface: #FFFFFF;
+      --ink: #1A2421;
+      --ink-muted: #52615C;
+      --primary: #17362E;
+      --primary-hover: #214B40;
+      --accent: #B8672A;
+      --accent-soft: #F6E9DC;
+      --gold: #C79A4B;
+      --border: #E4DDD0;
+      --ok: #1B7A46;
+      --err: #C9352B;
+      --shadow-sm: 0 2px 10px rgba(23, 54, 46, 0.06);
+      --shadow-md: 0 12px 32px rgba(23, 54, 46, 0.10);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Demo Control Banner */
+    .demo-bar {
+      background: #10241F;
+      color: #E7EFEA;
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      border-bottom: 1px solid rgba(199, 154, 75, 0.35);
+    }
+    .demo-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: #F2D399;
+    }
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+      font-weight: 600;
+    }
+
+    /* Redesign annotation callouts */
+    .note-badge {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      background: #FFF9EB;
+      border: 1px dashed #C79A4B;
+      color: #6B470F;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-top: 0.75rem;
+      text-align: left;
+    }
+    .note-badge strong { color: #8A4B14; white-space: nowrap; }
+    body.hide-notes .note-badge { display: none; }
+
+    /* Container & Typography */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    section { padding: 4.5rem 0; }
+    .section-alt { background: var(--bg-alt); }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      font-weight: 600;
+    }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); color: var(--primary); }
+    h3 { font-size: 1.25rem; color: var(--primary); }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 243, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--primary);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      display: block;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav.main-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      transition: color 0.15s;
+    }
+    nav.main-nav a:hover { color: var(--accent); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+    .lang-switch button.active {
+      background: var(--primary);
+      color: #FFF;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #FFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #FFF; }
+    .btn-accent:hover { background: #9F551E; }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover { background: rgba(23, 54, 46, 0.06); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #FFF;
+      backdrop-filter: blur(4px);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-sm { padding: 0.48rem 0.95rem; font-size: 0.84rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      padding: 4.5rem 0 5.5rem;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #132C26 0%, #1F453B 55%, #5C3D24 100%);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      z-index: 0;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14, 34, 29, 0.88) 0%, rgba(14, 34, 29, 0.62) 55%, rgba(14, 34, 29, 0.35) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(199, 154, 75, 0.2);
+      border: 1px solid rgba(242, 211, 153, 0.45);
+      color: #F7DFAF;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .hero p.hero-sub {
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 1.8rem;
+      max-width: 58ch;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .hero .note-badge {
+      background: rgba(16, 36, 31, 0.85);
+      color: #F7DFAF;
+      border-color: rgba(242, 211, 153, 0.55);
+      max-width: 640px;
+    }
+    .hero .note-badge strong { color: #FFD98A; }
+
+    /* Trust Strip */
+    .trust-strip {
+      position: relative;
+      z-index: 3;
+      margin-top: -2.4rem;
+      padding: 0;
+    }
+    .trust-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+    }
+    .trust-item {
+      padding: 1.25rem 1.35rem;
+      border-right: 1px solid var(--border);
+    }
+    .trust-item:last-child { border-right: 0; }
+    .trust-num {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .trust-label {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* SDF Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      margin-top: 2rem;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-group { margin-bottom: 1.35rem; }
+    .calc-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .calc-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .tier-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .tier-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.6rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tier-btn strong { display: block; font-size: 0.88rem; color: var(--primary); }
+    .tier-btn span { display: block; font-size: 0.76rem; color: var(--ink-muted); margin-top: 0.15rem; }
+    .tier-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .calc-summary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+    .calc-summary h3 { color: #F7DFAF; margin-bottom: 0.25rem; }
+    .calc-note { font-size: 0.82rem; color: rgba(255,255,255,0.75); margin-bottom: 1.2rem; }
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.62rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.92rem;
+    }
+    .cost-row small { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.68); }
+    .cost-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 1.15rem;
+      padding-top: 0.85rem;
+      border-top: 1.5px solid rgba(242, 211, 153, 0.5);
+    }
+    .cost-total-val {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #F7DFAF;
+    }
+    .sdf-pill {
+      margin-top: 1rem;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8rem;
+      color: #E7EFEA;
+    }
+
+    /* Tours Grid */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .tour-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tour-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .tour-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #1A3A32, #3A5A4F);
+      overflow: hidden;
+    }
+    .tour-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tour-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(23, 54, 46, 0.88);
+      color: #F7DFAF;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+    .tour-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .tour-route {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .tour-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 1rem;
+    }
+    .tour-highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+    .tour-highlights li {
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.32rem;
+    }
+    .tour-highlights li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .tour-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .tour-price small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .tour-price strong {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    /* Legacy & Team */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.25rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+    .timeline {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.35rem;
+      margin: 1.25rem 0 0;
+    }
+    .tl-item { position: relative; margin-bottom: 1.25rem; }
+    .tl-item::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-alt);
+      position: absolute;
+      left: -1.72rem;
+      top: 0.35rem;
+    }
+    .tl-year { font-weight: 700; color: var(--accent); font-size: 0.88rem; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .team-slot {
+      background: var(--surface);
+      border: 1.5px dashed var(--gold);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      text-align: center;
+    }
+    .avatar-placeholder {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 0.65rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 1px solid rgba(184, 103, 42, 0.35);
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-top: 1rem;
+    }
+    .stars { color: #D4932A; letter-spacing: 0.1em; font-size: 0.95rem; }
+
+    /* Flights & Gateways */
+    .gateway-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+    .gateway-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .gateway-code {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Inquiry Form */
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
+      margin-top: 1.75rem;
+      align-items: start;
+    }
+    .contact-box {
+      background: var(--primary);
+      color: #FFF;
+      border-radius: var(--radius);
+      padding: 1.85rem;
+    }
+    .contact-box h3 { color: #F7DFAF; }
+    .contact-list { list-style: none; padding: 0; margin: 1.1rem 0; font-size: 0.92rem; }
+    .contact-list li { margin-bottom: 0.7rem; color: rgba(255,255,255,0.9); }
+    .contact-list strong { color: #F7DFAF; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .field { display: flex; flex-direction: column; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    .field .hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+    .field input, .field select, .field textarea {
+      font: inherit;
+      font-size: 0.92rem;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFF;
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .error-msg {
+      display: none;
+      color: var(--err);
+      font-size: 0.8rem;
+      margin-top: 0.28rem;
+    }
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--err);
+      background: #FDF2F2;
+    }
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: block;
+    }
+    :is(input, select, textarea):user-valid {
+      border-color: var(--ok);
+    }
+    .form-success {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: #E9F7EF;
+      border: 1px solid #9AD7B4;
+      color: #155B34;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    .form-success.show { display: block; }
+
+    /* Native Dialog Modals (Modern Web Guidance) */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0;
+      max-width: 680px;
+      width: calc(100% - 2rem);
+      box-shadow: 0 24px 64px rgba(10, 26, 22, 0.32);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgba(12, 29, 24, 0.58);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-head {
+      padding: 1.2rem 1.5rem;
+      background: var(--primary);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .dialog-head h1 {
+      font-size: 1.25rem;
+      margin: 0;
+      color: #F7DFAF;
+    }
+    .dialog-close {
+      background: rgba(255,255,255,0.14);
+      color: #FFF;
+      border: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .dialog-body {
+      padding: 1.5rem;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .day-list { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+    .day-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .day-list strong { color: var(--primary); }
+    .fix-tag {
+      display: inline-block;
+      background: #E9F7EF;
+      color: #155B34;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+    }
+
+    /* Floating Chat Dock */
+    .chat-dock {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      color: #FFF;
+    }
+    .dock-wa { background: #1E8E4B; }
+    .dock-wc { background: #07C160; }
+
+    /* WeChat QR Placeholder */
+    .qr-box {
+      width: 190px;
+      height: 190px;
+      margin: 0.75rem auto;
+      border-radius: 12px;
+      border: 2px dashed #07C160;
+      background: #F3FBF6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      color: #135A32;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: #10241F;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 3rem 0 2rem;
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-grid h4 {
+      color: #F7DFAF;
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+    }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+    .footer-grid li { margin-bottom: 0.45rem; }
+    .footer-grid a { text-decoration: none; opacity: 0.85; }
+    .footer-grid a:hover { opacity: 1; color: #F7DFAF; }
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    @media (max-width: 960px) {
+      nav.main-nav { display: none; }
+      .trust-grid, .tours-grid, .gateway-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid, .two-col, .inquiry-grid, .footer-grid { grid-template-columns: 1fr; }
+      .trust-item { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 600px) {
+      .trust-grid, .tours-grid, .gateway-grid, .tier-options, .form-grid, .team-grid { grid-template-columns: 1fr; }
+      section { padding: 3rem 0; }
+      .chat-dock { right: 0.85rem; bottom: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Demo Bar -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-tag">
+        <span>✦</span>
+        <span data-en="Redesign Concept Demo for JhajinBhutan.com (Zero China-Blocked Assets · EN/中文)" data-zh="JhajinBhutan.com 改版建议 Demo（零国内被墙资源 · 中英双语可切换）">Redesign Concept Demo for JhajinBhutan.com (Zero China-Blocked Assets · EN/中文)</span>
+      </div>
+      <div class="demo-controls">
+        <button type="button" class="pill-btn" id="toggleNotesBtn" aria-pressed="true" data-en="Redesign Notes: ON" data-zh="改版批注：已开启">Redesign Notes: ON</button>
+        <button type="button" class="pill-btn" id="barLangBtn" data-en="切换到中文" data-zh="Switch to English">切换到中文</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <img src="https://jhajinbhutan.com/wp-content/uploads/2026/01/logo-new.jpg" alt="Jhajin Bhutan Logo" width="42" height="42" onerror="this.style.display='none'">
+        <div>
+          <span class="brand-title">Jhajin Bhutan</span>
+          <span class="brand-sub" data-en="Est. 1991 · Licensed Local Operator" data-zh="始于 1991 · 不丹持牌家族地接社">Est. 1991 · Licensed Local Operator</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#calculator" data-en="SDF & Cost" data-zh="费用与SDF计算">SDF & Cost</a>
+        <a href="#journeys" data-en="Journeys" data-zh="精选行程">Journeys</a>
+        <a href="#legacy" data-en="Since 1991" data-zh="1991家族传承">Since 1991</a>
+        <a href="#flights" data-en="Flights & Visa" data-zh="航班与签证">Flights & Visa</a>
+        <a href="#inquiry" data-en="Contact" data-zh="定制咨询">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" id="langEn" class="active">EN</button>
+          <button type="button" id="langZh">中文</button>
+        </div>
+        <a href="#inquiry" class="btn btn-primary btn-sm" data-en="Plan My Trip" data-zh="获取报价">Plan My Trip</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <img
+        class="hero-bg"
+        src="https://jhajinbhutan.com/wp-content/uploads/2026/02/Bhutan-main-2025-1536x884-1.webp"
+        alt="Bhutan Himalayan valley and monastery"
+        fetchpriority="high"
+        width="1536"
+        height="884"
+        onerror="this.style.display='none'"
+      >
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge" data-en="Official Dept. of Tourism Licensed · Family-Run Since 1991" data-zh="不丹旅游局官方持牌 · 1991 年创立的本地家族旅行社">Official Dept. of Tourism Licensed · Family-Run Since 1991</div>
+          <h1 data-en="Bhutan, Beyond the Postcard." data-zh="不止于明信片的不丹深度之旅">Bhutan, Beyond the Postcard.</h1>
+          <p class="hero-sub" data-en="Private, unhurried journeys crafted directly in Thimphu—with transparent $100/night SDF breakdown, licensed local guides, and zero middleman markups." data-zh="不丹廷布本地家族直营，从 1991 年起步。透明拆解每日 100 美元政府可持续发展费（SDF），一价全包签证、专车与持牌向导，无海外代理加价。">
+            Private, unhurried journeys crafted directly in Thimphu—with transparent $100/night SDF breakdown, licensed local guides, and zero middleman markups.
+          </p>
+          <div class="hero-ctas">
+            <a href="#calculator" class="btn btn-accent" data-en="Estimate Trip Cost (incl. $100 SDF)" data-zh="在线测算总预算（含 $100 SDF）">Estimate Trip Cost (incl. $100 SDF)</a>
+            <button type="button" class="btn btn-ghost-light" id="heroWechatBtn" data-en="Chat on WhatsApp / WeChat" data-zh="加微信 / WhatsApp 咨询">Chat on WhatsApp / WeChat</button>
+          </div>
+          <div class="note-badge">
+            <strong data-en="FIX #1:" data-zh="改版点 1：">FIX #1:</strong>
+            <span data-en="Replaced Vimeo/Google embeds with fast native hero image (loads smoothly in China & globally), brought 1991 legacy & license badge above the fold, and added working EN/中文 switch." data-zh="去掉原站首页加载的 Vimeo/Google 资源（国内打开会卡住/空白），首屏直接亮出 1991 年老社背书与官方牌照，并把摆设语言栏改成了真正可用的中英切换。">Replaced Vimeo/Google embeds with fast native hero image (loads smoothly in China & globally), brought 1991 legacy & license badge above the fold, and added working EN/中文 switch.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-num">Est. 1991</div>
+            <div class="trust-label" data-en="35 years of Bhutan roots (formerly Baeyul Excursions)" data-zh="35 年不丹本土积淀（前身 Baeyul Excursions）">35 years of Bhutan roots (formerly Baeyul Excursions)</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num" data-en="DoT Licensed" data-zh="官方持牌直营">DoT Licensed</div>
+            <div class="trust-label" data-en="License #[Insert Official No.] · Verified in Thimphu" data-zh="不丹旅游局牌照号 #[填写真实编号] · 无中间商">License #[Insert Official No.] · Verified in Thimphu</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num">$100 / Night</div>
+            <div class="trust-label" data-en="Official 50% reduced SDF rate (valid through 2029)" data-zh="政府 SDF 减半政策（$100/晚，延续至 2029 年）">Official 50% reduced SDF rate (valid through 2029)</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-num" data-en="Family-Ready" data-zh="亲子与慢游友好">Family-Ready</div>
+            <div class="trust-label" data-en="Baby cribs, child car seats & flexible private pacing" data-zh="提供婴儿床、安全座椅与不赶路的私家节奏">Baby cribs, child car seats & flexible private pacing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive SDF & Budget Estimator -->
+    <section id="calculator">
+      <div class="container">
+        <div class="eyebrow" data-en="Transparent Pricing · No Hidden Fees" data-zh="费用全透明 · 消除“不丹很贵”的疑虑">Transparent Pricing · No Hidden Fees</div>
+        <h2 data-en="Bhutan Trip Cost & $100 SDF Estimator" data-zh="不丹行程预算与 $100 SDF 在线计算器">Bhutan Trip Cost & $100 SDF Estimator</h2>
+        <p class="lead" data-en="Most travelers hesitate because Bhutan's Sustainable Development Fee (SDF) feels unclear. Adjust your trip below to see an instant, honest breakdown." data-zh="很多游客对不丹望而却步，是因为搞不清政府 SDF 和地接费用怎么算。拖动下方选项，30 秒看清透明预算结构。">
+          Most travelers hesitate because Bhutan's Sustainable Development Fee (SDF) feels unclear. Adjust your trip below to see an instant, honest breakdown.
+        </p>
+
+        <div class="note-badge">
+          <strong data-en="FIX #2 (vs. Druk Asia & Breathe Bhutan):" data-zh="改版点 2（对标 Druk Asia / Breathe Bhutan）：">FIX #2 (vs. Druk Asia & Breathe Bhutan):</strong>
+          <span data-en="Current jhajinbhutan.com has zero prices and never mentions the $100 SDF. Leading competitors explain SDF upfront. This calculator turns price anxiety into instant qualified leads." data-zh="原站全站零价格且完全没提 $100/晚 SDF 政策。头部同行都会在首页讲透费用构成；加这个计算器能把游客的“价格顾虑”直接变成精准询单。">Current jhajinbhutan.com has zero prices and never mentions the $100 SDF. Leading competitors explain SDF upfront. This calculator turns price anxiety into instant qualified leads.</span>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="calc-group">
+              <label for="daysRange">
+                <span data-en="Trip Duration" data-zh="行程天数">Trip Duration</span>
+                <span id="daysLabel">7 Days / 6 Nights</span>
+              </label>
+              <input type="range" id="daysRange" min="4" max="12" value="7">
+            </div>
+
+            <div class="calc-group">
+              <label for="adultsRange">
+                <span data-en="Adults (Age 12+)" data-zh="成人人数（12 岁以上）">Adults (Age 12+)</span>
+                <span id="adultsLabel">2 Adults</span>
+              </label>
+              <input type="range" id="adultsRange" min="1" max="8" value="2">
+            </div>
+
+            <div class="calc-group">
+              <label for="kidsRange">
+                <span data-en="Children (Age 6–11 · 50% SDF Discount)" data-zh="儿童（6–11 岁 · 享 SDF 半价 $50/晚）">Children (Age 6–11 · 50% SDF Discount)</span>
+                <span id="kidsLabel">0 Children</span>
+              </label>
+              <input type="range" id="kidsRange" min="0" max="4" value="0">
+            </div>
+
+            <div class="calc-group" style="margin-bottom:0;">
+              <label><span data-en="Accommodation Tier" data-zh="酒店标准">Accommodation Tier</span></label>
+              <div class="tier-options" role="radiogroup" aria-label="Hotel Tier">
+                <button type="button" class="tier-btn active" data-tier="3star" data-rate="185">
+                  <strong data-en="3★ Boutique" data-zh="3★ 精品舒适">3★ Boutique</strong>
+                  <span data-en="Certified cozy local stays" data-zh="官方认证精品酒店">Certified cozy local stays</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="4star" data-rate="285">
+                  <strong data-en="4★ Heritage" data-zh="4★ 特色度假">4★ Heritage</strong>
+                  <span data-en="Valley-view lodges" data-zh="山谷景观特色酒店">Valley-view lodges</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="5star" data-rate="650">
+                  <strong data-en="5★ Luxury" data-zh="5★ 顶级奢华">5★ Luxury</strong>
+                  <span data-en="Six Senses / Amankora" data-zh="六善 / 安缦 / 科莫等">Six Senses / Amankora</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <h3 data-en="Estimated Land Package Breakdown" data-zh="透明费用预估明细（不含往返国际机票）">Estimated Land Package Breakdown</h3>
+            <div class="calc-note" data-en="Includes hotels, private SUV & driver, licensed guide, all meals, permits & visa processing." data-zh="包含酒店、私家专车与司机、持牌导游、三餐、区域通行证及签证代办。">
+              Includes hotels, private SUV & driver, licensed guide, all meals, permits & visa processing.
+            </div>
+
+            <div class="cost-row">
+              <div>
+                <span data-en="Government SDF" data-zh="不丹政府可持续发展费 (SDF)">Government SDF</span>
+                <small id="sdfFormula">$100 × 6 nights × 2 adults</small>
+              </div>
+              <strong id="sdfOut">$1,200</strong>
+            </div>
+
+            <div class="cost-row">
+              <div>
+                <span data-en="Bhutan Visa Fee" data-zh="不丹电子签证费（我们全权代办）">Bhutan Visa Fee</span>
+                <small id="visaFormula">$40 × 2 travelers</small>
+              </div>
+              <strong id="visaOut">$80</strong>
+            </div>
+
+            <div class="cost-row">
+              <div>
+                <span data-en="Hotels, Private Car, Guide & Meals" data-zh="酒店、专车、持牌导游及三餐">Hotels, Private Car, Guide & Meals</span>
+                <small id="landFormula">3★ Boutique · Private tour</small>
+              </div>
+              <strong id="landOut">$2,220 – $2,660</strong>
+            </div>
+
+            <div class="cost-total">
+              <div>
+                <div style="font-size:0.82rem;opacity:0.85;" data-en="Estimated Group Total" data-zh="整团参考总价（美元）">Estimated Group Total</div>
+                <div style="font-size:0.78rem;color:#F7DFAF;" id="perPersonOut">≈ $1,750 – $1,970 / person</div>
+              </div>
+              <div class="cost-total-val" id="totalOut">$3,500 – $3,940</div>
+            </div>
+
+            <div class="sdf-pill" data-en="Note: Children under 6 are 100% exempt from SDF. International flights into Paro (PBH) are quoted separately at airline rates." data-zh="注：6 岁以下儿童免缴 SDF；往返帕罗（PBH）的机票按不丹皇家航空/不丹航空实价代订，无加价。">
+              Note: Children under 6 are 100% exempt from SDF. International flights into Paro (PBH) are quoted separately at airline rates.
+            </div>
+
+            <button type="button" class="btn btn-accent" id="applyEstimateBtn" style="width:100%;margin-top:1rem;" data-en="Send This Estimate for an Exact Quote →" data-zh="带此预算方案获取精准报价 →">
+              Send This Estimate for an Exact Quote →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Journeys -->
+    <section id="journeys" class="section-alt">
+      <div class="container">
+        <div class="eyebrow" data-en="Private & Customizable" data-zh="私家小团 · 100% 可微调">Private & Customizable</div>
+        <h2 data-en="Signature Bhutan Journeys" data-zh="不丹经典精选路线">Signature Bhutan Journeys</h2>
+        <p class="lead" data-en="Every journey is private—designed around realistic flight timings, gentle altitude acclimatization, and authentic local encounters." data-zh="每条路线均为独立成团，按帕罗实际航班时刻与海拔适应节奏科学排期，拒绝打卡式赶路。">
+          Every journey is private—designed around realistic flight timings, gentle altitude acclimatization, and authentic local encounters.
+        </p>
+
+        <div class="note-badge">
+          <strong data-en="FIX #3 (Critical Itinerary & Card Fixes):" data-zh="改版点 3（修复行程硬伤与卡片穿帮）：">FIX #3 (Critical Itinerary & Card Fixes):</strong>
+          <span data-en="Removed empty 'from', '(0)' reviews, 'Login to use', and Thailand 'Elephant Jungle' demo text. Fixed the major itinerary bug: Tiger's Nest Hike is now scheduled on the day BEFORE departure (not the same morning as Paro flight)." data-zh="清掉原卡片空的 from、(0) 评论、Login to use 和泰国清迈大象营摘要；并修正了原站 5/7 日游把「虎穴寺徒步」和「帕罗离境」排在同一天的实操硬伤。">Removed empty 'from', '(0)' reviews, 'Login to use', and Thailand 'Elephant Jungle' demo text. Fixed the major itinerary bug: Tiger's Nest Hike is now scheduled on the day BEFORE departure (not the same morning as Paro flight).</span>
+        </div>
+
+        <div class="tours-grid">
+          <!-- Tour 1 -->
+          <article class="tour-card">
+            <div class="tour-media">
+              <img src="https://jhajinbhutan.com/wp-content/uploads/2026/01/4949Visit-Bhutan-Home-Page-Buddha-Dordenma-400x400.png" alt="Essential Bhutan 5 Days" loading="lazy" width="400" height="400">
+              <span class="tour-tag" data-en="5 Days · 4 Nights" data-zh="5 天 4 晚 · 首次精华">5 Days · 4 Nights</span>
+            </div>
+            <div class="tour-body">
+              <div class="tour-route" data-en="Paro · Thimphu · Punakha" data-zh="帕罗 · 廷布 · 普纳卡">Paro · Thimphu · Punakha</div>
+              <h3 data-en="Essential Bhutan" data-zh="不丹初见精华 5 日游">Essential Bhutan</h3>
+              <p class="tour-desc" data-en="Ideal for short holidays or business extensions—covering Bhutan's iconic valleys without rushing." data-zh="适合假期有限的首次到访者，节奏舒缓，一次走完不丹三大核心河谷。">
+                Ideal for short holidays or business extensions—covering Bhutan's iconic valleys without rushing.
+              </p>
+              <ul class="tour-highlights">
+                <li data-en="Dochula Pass (108 Chortens) & Punakha Dzong" data-zh="多雄拉山口 108 佛塔与普纳卡宗">Dochula Pass (108 Chortens) & Punakha Dzong</li>
+                <li data-en="Day 4 full-day Tiger's Nest Hike + hot-stone bath" data-zh="第 4 天全天虎穴寺徒步 + 传统热石浴">Day 4 full-day Tiger's Nest Hike + hot-stone bath</li>
+                <li data-en="Day 5 relaxed morning transfer to Paro Airport" data-zh="第 5 天从容送机，完美衔接早班机">Day 5 relaxed morning transfer to Paro Airport</li>
+              </ul>
+              <div class="tour-footer">
+                <div class="tour-price">
+                  <small data-en="Guide price (incl. SDF)" data-zh="参考价（含 SDF）">Guide price (incl. SDF)</small>
+                  <strong>$1,650+ <span style="font-size:0.78rem;font-weight:400;" data-en="/ guest" data-zh="/ 人">/ guest</span></strong>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm open-tour" data-tour="essential" data-en="View Itinerary" data-zh="看每日行程">View Itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tour 2 -->
+          <article class="tour-card">
+            <div class="tour-media">
+              <img src="https://jhajinbhutan.com/wp-content/uploads/2026/02/44-400x400.jpg" alt="Classic Bhutan 7 Days" loading="lazy" width="400" height="400">
+              <span class="tour-tag" data-en="7 Days · 6 Nights · Most Popular" data-zh="7 天 6 晚 · 最受欢迎">7 Days · 6 Nights · Most Popular</span>
+            </div>
+            <div class="tour-body">
+              <div class="tour-route" data-en="Paro · Thimphu · Punakha · Phobjikha" data-zh="帕罗 · 廷布 · 普纳卡 · 富毕卡山谷">Paro · Thimphu · Punakha · Phobjikha</div>
+              <h3 data-en="Classic Bhutan Slow Journey" data-zh="不丹经典人文慢旅 7 日游">Classic Bhutan Slow Journey</h3>
+              <p class="tour-desc" data-en="Our signature pace: monastery visits, farmhouse dinner, gentle valley walks, and real local hospitality." data-zh="我们最经典的招牌路线：深入农家晚宴、河谷轻徒步与寺庙祈福，适合情侣与亲子家庭。">
+                Our signature pace: monastery visits, farmhouse dinner, gentle valley walks, and real local hospitality.
+              </p>
+              <ul class="tour-highlights">
+                <li data-en="Private butter-lamp blessing & local farmhouse meal" data-zh="私密酥油灯祈福体验与本地农家晚宴">Private butter-lamp blessing & local farmhouse meal</li>
+                <li data-en="Day 6 Tiger's Nest Hike (no flight rush!)" data-zh="第 6 天专心徒步虎穴寺（不赶飞机）">Day 6 Tiger's Nest Hike (no flight rush!)</li>
+                <li data-en="Family-ready: optional cribs, kids' pace & archery" data-zh="亲子友好：可选婴儿床、射箭体验与慢节奏">Family-ready: optional cribs, kids' pace & archery</li>
+              </ul>
+              <div class="tour-footer">
+                <div class="tour-price">
+                  <small data-en="Guide price (incl. SDF)" data-zh="参考价（含 SDF）">Guide price (incl. SDF)</small>
+                  <strong>$2,280+ <span style="font-size:0.78rem;font-weight:400;" data-en="/ guest" data-zh="/ 人">/ guest</span></strong>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm open-tour" data-tour="classic" data-en="View Itinerary" data-zh="看每日行程">View Itinerary</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tour 3 -->
+          <article class="tour-card">
+            <div class="tour-media">
+              <img src="https://jhajinbhutan.com/wp-content/uploads/2026/02/about4-400x400.jpg" alt="Festival and Spiritual Bhutan" loading="lazy" width="400" height="400">
+              <span class="tour-tag" data-en="8–10 Days · Festival / Bespoke" data-zh="8–10 天 · 节庆与深度定制">8–10 Days · Festival / Bespoke</span>
+            </div>
+            <div class="tour-body">
+              <div class="tour-route" data-en="Western & Central Bhutan · Tshechu" data-zh="不丹西部 + 中部布姆唐 · 戒楚节">Western & Central Bhutan · Tshechu</div>
+              <h3 data-en="Festival, Luxury & Photography" data-zh="戒楚节庆 / 摄影与奢华定制">Festival, Luxury & Photography</h3>
+              <p class="tour-desc" data-en="Timed around sacred Tshechu festivals or tailored for photographers and luxury lodge seekers." data-zh="精准衔接不丹传统戒楚节（Tshechu）日期，或升级六善/安缦奢华酒店与摄影专属机位。">
+                Timed around sacred Tshechu festivals or tailored for photographers and luxury lodge seekers.
+              </p>
+              <ul class="tour-highlights">
+                <li data-en="2026/2027 Paro, Thimphu & Punakha festival calendar" data-zh="匹配 2026/2027 帕罗/廷布/普纳卡戒楚节日期">2026/2027 Paro, Thimphu & Punakha festival calendar</li>
+                <li data-en="Curated 5★ lodges (Six Senses, Amankora, Pemako)" data-zh="可定制六善、安缦、Pemako 等顶级野奢酒店">Curated 5★ lodges (Six Senses, Amankora, Pemako)</li>
+                <li data-en="Deep cultural interpretation by senior guides" data-zh="资深持牌向导深度讲解藏传佛教与民俗文化">Deep cultural interpretation by senior guides</li>
+              </ul>
+              <div class="tour-footer">
+                <div class="tour-price">
+                  <small data-en="Guide price (incl. SDF)" data-zh="参考价（含 SDF）">Guide price (incl. SDF)</small>
+                  <strong>$2,950+ <span style="font-size:0.78rem;font-weight:400;" data-en="/ guest" data-zh="/ 人">/ guest</span></strong>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm open-tour" data-tour="festival" data-en="View Itinerary" data-zh="看每日行程">View Itinerary</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legacy, Real Team & Social Proof -->
+    <section id="legacy">
+      <div class="container">
+        <div class="eyebrow" data-en="Why Trust Jhajin Bhutan" data-zh="为什么选择我们">Why Trust Jhajin Bhutan</div>
+        <h2 data-en="Real Local Roots Since 1991 — Not a Template Agency" data-zh="始于 1991 年的真实家族口碑，而非模板中介">Real Local Roots Since 1991 — Not a Template Agency</h2>
+
+        <div class="note-badge">
+          <strong data-en="FIX #4 (Fixing Trust & /teams/ Lorem Ipsum):" data-zh="改版点 4（解决信任背书与 /teams/ 假数据）：">FIX #4 (Fixing Trust & /teams/ Lorem Ipsum):</strong>
+          <span data-en="Replaces fake 'Wade Shealy / Togo' team page and Thailand demo reviews with your authentic 1991 family timeline, real team photo slots, and TripAdvisor/Google review proof." data-zh="彻底替换原 /teams/ 页的 Lorem Ipsum 和假老外头像，把你们最稀缺的「1991 年家族历史 + 真实团队/客片 + TripAdvisor/Google 评价」放到首屏级信任位置。">Replaces fake 'Wade Shealy / Togo' team page and Thailand demo reviews with your authentic 1991 family timeline, real team photo slots, and TripAdvisor/Google review proof.</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 data-en="Our 35-Year Family Story" data-zh="35 年不丹地接传承">Our 35-Year Family Story</h3>
+            <p style="color:var(--ink-muted);" data-en="Founded when Bhutan first opened private tourism in 1991 by a former Department of Tourism veteran, our family has hosted travelers across three decades." data-zh="1991 年不丹刚开放私营旅游业时，由拥有不丹旅游局背景的家族长辈创立，三十年来积累了深厚的酒店、向导与官方通道资源。">
+              Founded when Bhutan first opened private tourism in 1991 by a former Department of Tourism veteran, our family has hosted travelers across three decades.
+            </p>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-year">1991</div>
+                <div data-en="Founded as Baeyul Excursions—one of Bhutan's earliest licensed private tour operators." data-zh="创立 Baeyul Excursions，成为不丹最早一批持牌私营旅行社之一。">Founded as Baeyul Excursions—one of Bhutan's earliest licensed private tour operators.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year">1991 – 2019</div>
+                <div data-en="Built direct relationships with top guides, local farmhouses, monasteries, and boutique hotels nationwide." data-zh="持续接待欧美、日本及亚洲游客，与全境持牌导游、特色农庄及高端酒店建立长期直采合作。">Built direct relationships with top guides, local farmhouses, monasteries, and boutique hotels nationwide.</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-year" data-en="Post-Reopening – Present" data-zh="疫后焕新至今">Post-Reopening – Present</div>
+                <div data-en="Rebranded as Jhajin Bhutan Tours & Treks—bringing next-generation service standards while keeping 100% local family care." data-zh="品牌升级为 Jhajin Bhutan，延续家族三十年口碑，提供更契合当代国际与华人游客的慢游定制体验。">Rebranded as Jhajin Bhutan Tours & Treks—bringing next-generation service standards while keeping 100% local family care.</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 data-en="Meet Our Real Thimphu Team" data-zh="认识我们在廷布的真实团队">Meet Our Real Thimphu Team</h3>
+            <div class="team-grid">
+              <div class="team-slot">
+                <div class="avatar-placeholder" data-en="Founder Photo" data-zh="创始人实拍">Founder Photo</div>
+                <strong data-en="[Family Founder Name]" data-zh="[填写真实创始人姓名]">[Family Founder Name]</strong>
+                <div style="font-size:0.8rem;color:var(--ink-muted);" data-en="Founder · Ex-Dept. of Tourism (Est. 1991)" data-zh="创始人 · 原不丹旅游局资深人士">Founder · Ex-Dept. of Tourism (Est. 1991)</div>
+              </div>
+              <div class="team-slot">
+                <div class="avatar-placeholder" data-en="Guides Photo" data-zh="向导合影">Guides Photo</div>
+                <strong data-en="[Senior Guides & Family]" data-zh="[家族负责人与持牌向导]">[Senior Guides & Family]</strong>
+                <div style="font-size:0.8rem;color:var(--ink-muted);" data-en="Replace with real group / guest photos" data-zh="替换为真实带团照片与客户合影">Replace with real group / guest photos</div>
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <span class="stars">★★★★★</span>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--ok);" data-en="Verified Guest Reviews Slot" data-zh="真实客评展示位（替换原站泰国假评）">Verified Guest Reviews Slot</span>
+              </div>
+              <p style="margin:0 0 0.6rem;font-size:0.9rem;color:var(--ink);" data-en="“Place 3–5 real TripAdvisor / Google / WeChat guest testimonials here (with guest photos in Paro or Punakha). Real faces convert far better than stock photos.”" data-zh="“建议在这里放 3–5 条来自 TripAdvisor、Google 或微信客人的真实评价（配一张客人在帕罗/虎穴寺的实拍图）。真实人物和客评的转化率远高于旅游局公图。”">
+                “Place 3–5 real TripAdvisor / Google / WeChat guest testimonials here (with guest photos in Paro or Punakha). Real faces convert far better than stock photos.”
+              </p>
+              <div style="font-size:0.8rem;color:var(--ink-muted);" data-en="Link to TripAdvisor & Google Business Profile →" data-zh="挂接 TripAdvisor 与 Google Maps 真实评价链接 →">Link to TripAdvisor & Google Business Profile →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flights & Asia/China Access Guide -->
+    <section id="flights" class="section-alt">
+      <div class="container">
+        <div class="eyebrow" data-en="Seamless Logistics" data-zh="行前必看 · 机票与签证">Seamless Logistics</div>
+        <h2 data-en="How to Fly to Bhutan (Especially From Asia & China)" data-zh="从中国及亚洲各地怎么飞不丹？">How to Fly to Bhutan (Especially From Asia & China)</h2>
+        <p class="lead" data-en="Only two airlines—Drukair and Bhutan Airlines—fly into Paro (PBH). We arrange your Bhutan visa and advise the smoothest transit route." data-zh="目前仅不丹皇家航空（Drukair）与不丹航空（Bhutan Airlines）执飞帕罗机场（PBH）。我们帮你规划最顺畅的中转航班，并全权代办电子签证。">
+          Only two airlines—Drukair and Bhutan Airlines—fly into Paro (PBH). We arrange your Bhutan visa and advise the smoothest transit route.
+        </p>
+
+        <div class="gateway-grid">
+          <div class="gateway-card">
+            <span class="gateway-code">BKK · Most Popular</span>
+            <h3 data-en="Via Bangkok" data-zh="曼谷中转（国内首选）">Via Bangkok</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-en="Daily direct flights to Paro (~3.5 hrs). Easiest hub for travelers from Mainland China, Hong Kong, Taiwan & SE Asia." data-zh="每日直飞帕罗（约 3.5 小时），对北上广深、港澳台及东南亚游客最友好，泰国免签中转省心。">Daily direct flights to Paro (~3.5 hrs). Easiest hub for travelers from Mainland China, Hong Kong, Taiwan & SE Asia.</p>
+          </div>
+          <div class="gateway-card">
+            <span class="gateway-code">SIN · Twice Weekly</span>
+            <h3 data-en="Via Singapore" data-zh="新加坡直飞中转">Via Singapore</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-en="Direct Drukair flights from Changi Airport (~4.5 hrs). Great for Singapore, Malaysia & southern China guests." data-zh="樟宜机场直飞帕罗（约 4.5 小时），适合新加坡、马来西亚及华南出发的品质客群。">Direct Drukair flights from Changi Airport (~4.5 hrs). Great for Singapore, Malaysia & southern China guests.</p>
+          </div>
+          <div class="gateway-card">
+            <span class="gateway-code">KTM · Scenic Route</span>
+            <h3 data-en="Via Kathmandu" data-zh="加德满都中转（看珠峰）">Via Kathmandu</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-en="55-minute Himalayan flight past Mt. Everest. Ideal if combining Nepal + Bhutan in one trip." data-zh="仅 55 分钟航程，空中近距离飞越珠穆朗玛峰，适合成都出发或尼泊尔+不丹连游。">55-minute Himalayan flight past Mt. Everest. Ideal if combining Nepal + Bhutan in one trip.</p>
+          </div>
+          <div class="gateway-card">
+            <span class="gateway-code">Visa · 3–5 Days</span>
+            <h3 data-en="Hassle-Free Visa" data-zh="签证全权代办">Hassle-Free Visa</h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin:0;" data-en="Just send your passport photo page after confirming itinerary—we process official e-Visa clearance before departure." data-zh="确认行程后只需提供护照首页，我们直接向不丹移民局代办电子签证许可，行前稳妥出签。">Just send your passport photo page after confirming itinerary—we process official e-Visa clearance before departure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry & Direct Contact -->
+    <section id="inquiry">
+      <div class="container">
+        <div class="eyebrow" data-en="Start Planning" data-zh="开始定制你的不丹之旅">Start Planning</div>
+        <h2 data-en="Get Your Custom Bhutan Proposal Within 24 Hours" data-zh="24 小时内获取专属不丹行程与精准报价">Get Your Custom Bhutan Proposal Within 24 Hours</h2>
+
+        <div class="note-badge">
+          <strong data-en="FIX #5 (Domain Email, BTT Timezone & Zero-Friction Contact):" data-zh="改版点 5（企业邮箱、不丹时区与低阻力咨询）：">FIX #5 (Domain Email, BTT Timezone & Zero-Friction Contact):</strong>
+          <span data-en="Fixed PST timezone to Bhutan Time (BTT, UTC+6), upgraded personal Gmail to branded email hello@jhajinbhutan.com, removed the 180-char query limit, and added floating WhatsApp + WeChat buttons." data-zh="修正了原联系页错写的美国 PST 时区为不丹时间 BTT (UTC+6)，将个人 Gmail 升级为域名邮箱 hello@jhajinbhutan.com，去掉 180 字限制，并在右下角常驻 WhatsApp 与微信扫码入口。">Fixed PST timezone to Bhutan Time (BTT, UTC+6), upgraded personal Gmail to branded email hello@jhajinbhutan.com, removed the 180-char query limit, and added floating WhatsApp + WeChat buttons.</span>
+        </div>
+
+        <div class="inquiry-grid">
+          <div class="contact-box">
+            <h3 data-en="Talk Directly to Our Thimphu Desk" data-zh="直接联系我们的廷布本地顾问">Talk Directly to Our Thimphu Desk</h3>
+            <p style="font-size:0.9rem;color:rgba(255,255,255,0.82);margin-top:0;" data-en="Prefer chatting instead of filling forms? Reach us directly on WhatsApp or WeChat." data-zh="不想填表？欢迎直接加 WhatsApp 或微信聊行程，回复更快。">
+              Prefer chatting instead of filling forms? Reach us directly on WhatsApp or WeChat.
+            </p>
+            <ul class="contact-list">
+              <li><strong data-en="Email:" data-zh="企业邮箱：">Email:</strong> hello@jhajinbhutan.com</li>
+              <li><strong data-en="Phone / WhatsApp:" data-zh="电话 / WhatsApp：">Phone / WhatsApp:</strong> +975 17606669</li>
+              <li><strong data-en="Office Hours:" data-zh="办公时间：">Office Hours:</strong> <span data-en="Mon–Sat, 9:00 AM – 6:00 PM BTT (UTC+6)" data-zh="周一至周六 09:00 – 18:00 不丹时间（比北京时间慢 2 小时）">Mon–Sat, 9:00 AM – 6:00 PM BTT (UTC+6)</span></li>
+              <li><strong data-en="Office:" data-zh="办公室地址：">Office:</strong> <span data-en="[Insert Street Address], Thimphu, Bhutan" data-zh="[填写真实街道地址]，不丹廷布 (Thimphu)">[Insert Street Address], Thimphu, Bhutan</span></li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.25rem;">
+              <a class="btn btn-accent btn-sm" href="https://wa.me/97517606669?text=Hi%20Jhajin%20Bhutan%2C%20I%27d%20like%20to%20plan%20a%20trip%20to%20Bhutan." target="_blank" rel="noopener noreferrer" data-en="Chat on WhatsApp" data-zh="WhatsApp 咨询">Chat on WhatsApp</a>
+              <button type="button" class="btn btn-ghost-light btn-sm" id="contactWechatBtn" data-en="Show WeChat QR" data-zh="查看微信二维码">Show WeChat QR</button>
+            </div>
+          </div>
+
+          <form class="card" id="inquiryForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="guestName" data-en="Your Name *" data-zh="怎么称呼 *">Your Name *</label>
+                <input id="guestName" name="name" type="text" required autocomplete="name" data-error="name-error" placeholder="e.g. Alex Chen">
+                <div id="name-error" class="error-msg" data-en="Please enter your name." data-zh="请填写您的称呼。">Please enter your name.</div>
+              </div>
+
+              <div class="field">
+                <label for="guestEmail" data-en="Email Address *" data-zh="电子邮箱 *">Email Address *</label>
+                <span id="email-hint" class="hint" data-en="We'll send your custom itinerary here" data-zh="用于接收定制行程与报价单">We'll send your custom itinerary here</span>
+                <input id="guestEmail" name="email" type="email" required autocomplete="email" aria-describedby="email-hint" data-error="email-error" placeholder="you@example.com">
+                <div id="email-error" class="error-msg" data-en="Please enter a valid email address (e.g. you@example.com)." data-zh="请输入有效的邮箱地址（例如 you@example.com）。">Please enter a valid email address (e.g. you@example.com).</div>
+              </div>
+
+              <div class="field">
+                <label for="guestMessenger" data-en="WhatsApp or WeChat ID (Optional)" data-zh="微信号 / WhatsApp（选填，沟通更快）">WhatsApp or WeChat ID (Optional)</label>
+                <input id="guestMessenger" name="messenger" type="text" autocomplete="tel" placeholder="+86 / WeChat ID / WhatsApp">
+              </div>
+
+              <div class="field">
+                <label for="travelMonth" data-en="Preferred Travel Month" data-zh="意向出行月份">Preferred Travel Month</label>
+                <select id="travelMonth" name="month">
+                  <option value="Spring (Mar–May)" data-en="Spring (Mar – May · Rhododendrons)" data-zh="春季（3–5 月 · 杜鹃花与帕罗戒楚节）">Spring (Mar – May · Rhododendrons)</option>
+                  <option value="Autumn (Sep–Nov)" data-en="Autumn (Sep – Nov · Clear Skies & Festivals)" data-zh="秋季（9–11 月 · 晴空雪山与节庆旺季）">Autumn (Sep – Nov · Clear Skies & Festivals)</option>
+                  <option value="Winter (Dec–Feb)" data-en="Winter (Dec – Feb · Quiet & Black-Necked Cranes)" data-zh="冬季（12–2 月 · 人少清幽与黑颈鹤）">Winter (Dec – Feb · Quiet & Black-Necked Cranes)</option>
+                  <option value="Flexible" data-en="Flexible / Not Decided Yet" data-zh="时间灵活 / 暂未确定">Flexible / Not Decided Yet</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="tripNotes" data-en="Tell us about your dream trip (days, travelers, hotel style)" data-zh="行程需求（天数、人数、偏好酒店或亲子需求）">Tell us about your dream trip (days, travelers, hotel style)</label>
+                <textarea id="tripNotes" name="notes" rows="4" placeholder="e.g. 7 days for 2 adults, 4-star hotels, interested in cultural sites and gentle hikes..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:1.15rem;width:100%;" data-en="Request Free Custom Proposal" data-zh="免费获取专属行程方案">Request Free Custom Proposal</button>
+
+            <div class="form-success" id="formSuccess" role="status">
+              <strong data-en="Demo Preview Submitted!" data-zh="Demo 演示提交成功！">Demo Preview Submitted!</strong>
+              <span data-en=" In the live site, this sends straight to hello@jhajinbhutan.com and offers an instant WhatsApp/WeChat handoff." data-zh=" 正式上线后，提交内容会直接发送到 hello@jhajinbhutan.com，并可一键转微信/WhatsApp 继续沟通。"> In the live site, this sends straight to hello@jhajinbhutan.com and offers an instant WhatsApp/WeChat handoff.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Jhajin Bhutan Tours & Treks</h4>
+          <p style="margin:0 0 0.75rem;" data-en="Locally owned & licensed Bhutan tour operator building on a family legacy since 1991 (formerly Baeyul Excursions)." data-zh="不丹本地家族直营持牌地接社，始于 1991 年（前身 Baeyul Excursions），专注慢游、文化与亲子定制。">
+            Locally owned & licensed Bhutan tour operator building on a family legacy since 1991 (formerly Baeyul Excursions).
+          </p>
+          <div style="font-size:0.82rem;color:#F7DFAF;" data-en="DoT License No.: [Insert Official Number]" data-zh="不丹旅游局官方牌照号：[填写真实编号]">DoT License No.: [Insert Official Number]</div>
+        </div>
+        <div>
+          <h4 data-en="Explore" data-zh="快速导航">Explore</h4>
+          <ul>
+            <li><a href="#calculator" data-en="SDF & Cost Calculator" data-zh="费用与 SDF 计算器">SDF & Cost Calculator</a></li>
+            <li><a href="#journeys" data-en="Signature Journeys" data-zh="精选路线">Signature Journeys</a></li>
+            <li><a href="#legacy" data-en="Our 1991 Legacy" data-zh="1991 家族传承">Our 1991 Legacy</a></li>
+            <li><a href="#flights" data-en="Flights & Visa Guide" data-zh="航班与签证指南">Flights & Visa Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-en="Direct Channels" data-zh="官方联系">Direct Channels</h4>
+          <ul>
+            <li><a href="mailto:hello@jhajinbhutan.com">hello@jhajinbhutan.com</a></li>
+            <li><a href="https://wa.me/97517606669" target="_blank" rel="noopener noreferrer">WhatsApp: +975 17606669</a></li>
+            <li><a href="#inquiry" id="footerWechatLink" data-en="WeChat Consultant (QR)" data-zh="微信顾问（扫码添加）">WeChat Consultant (QR)</a></li>
+            <li style="opacity:0.75;" data-en="Socials: Add real Instagram / RedNote / TripAdvisor URLs" data-zh="社媒：替换为真实 Instagram / 小红书 / TripAdvisor 链接">Socials: Add real Instagram / RedNote / TripAdvisor URLs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jhajin Bhutan Tours & Treks. All rights reserved.</span>
+        <span data-en="Transparent Booking & Cancellation Policy · Privacy Policy" data-zh="透明预订与退改政策 · 隐私声明">Transparent Booking & Cancellation Policy · Privacy Policy</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Instant Chat Dock -->
+  <div class="chat-dock">
+    <a class="dock-btn dock-wa" href="https://wa.me/97517606669?text=Hi%20Jhajin%20Bhutan%2C%20I%27d%20like%20to%20inquire%20about%20a%20Bhutan%20trip." target="_blank" rel="noopener noreferrer">
+      <span>💬</span>
+      <span data-en="WhatsApp" data-zh="WhatsApp 咨询">WhatsApp</span>
+    </a>
+    <button type="button" class="dock-btn dock-wc" id="dockWechatBtn">
+      <span>❖</span>
+      <span data-en="WeChat QR" data-zh="微信扫码">WeChat QR</span>
+    </button>
+  </div>
+
+  <!-- Native Modal Dialog: Tour Itinerary -->
+  <dialog id="tourDialog" closedby="any" aria-labelledby="tourDialogTitle">
+    <div class="dialog-head">
+      <h1 id="tourDialogTitle">Itinerary</h1>
+      <button type="button" class="dialog-close" id="closeTourDialog" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body" id="tourDialogBody"></div>
+  </dialog>
+
+  <!-- Native Modal Dialog: WeChat QR -->
+  <dialog id="wechatDialog" closedby="any" aria-labelledby="wechatDialogTitle">
+    <div class="dialog-head">
+      <h1 id="wechatDialogTitle" data-en="Chat with Us on WeChat" data-zh="添加不丹本地顾问微信">Chat with Us on WeChat</h1>
+      <button type="button" class="dialog-close" id="closeWechatDialog" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body" style="text-align:center;">
+      <p style="margin-top:0;color:var(--ink-muted);" data-en="Scan the QR code below or message us on WhatsApp (+975 17606669) for a quick quote and itinerary." data-zh="扫描下方微信二维码，或直接加 WhatsApp（+975 17606669），24 小时内发你定制方案与透明报价。">
+        Scan the QR code below or message us on WhatsApp (+975 17606669) for a quick quote and itinerary.
+      </p>
+      <div class="qr-box">
+        <div style="font-size:1.8rem;margin-bottom:0.35rem;">[ QR ]</div>
+        <span data-en="Place Kuenga's / Jhajin's WeChat QR Code Here" data-zh="在此替换为真实微信二维码图片">Place Kuenga's / Jhajin's WeChat QR Code Here</span>
+      </div>
+      <div style="margin-top:1rem;display:flex;justify-content:center;gap:0.7rem;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="https://wa.me/97517606669" target="_blank" rel="noopener noreferrer" data-en="Open WhatsApp (+975 17606669)" data-zh="直接打开 WhatsApp (+975 17606669)">Open WhatsApp (+975 17606669)</a>
+        <form method="dialog" style="margin:0;">
+          <button type="submit" class="btn btn-outline btn-sm" autofocus data-en="Close" data-zh="关闭">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    let currentLang = 'en';
+    let currentTier = { id: '3star', rate: 185 };
+
+    const tourData = {
+      essential: {
+        title: { en: 'Essential Bhutan (5 Days / 4 Nights)', zh: '不丹初见精华 5 日游（5 天 4 晚）' },
+        days: {
+          en: [
+            ['Day 1 · Arrive Paro → Thimphu', 'Scenic Himalayan arrival into Paro (PBH), gentle drive to Thimphu for acclimatization & welcome dinner.'],
+            ['Day 2 · Thimphu Culture → Punakha', 'Buddha Dordenma, local crafts market, then cross Dochula Pass (108 chortens) into warm Punakha Valley.'],
+            ['Day 3 · Punakha Dzong → Paro', 'Explore Bhutan’s most beautiful riverside fortress, suspension bridge & village walk, then return to Paro.'],
+            ['Day 4 · Full-Day Tiger’s Nest Hike', 'Early morning hike to Taktsang Monastery (4–5 hrs), followed by a relaxing traditional hot-stone bath in Paro.', true],
+            ['Day 5 · Morning Departure from Paro', 'Unhurried breakfast and smooth airport transfer for your morning flight out of Paro.']
+          ],
+          zh: [
+            ['第 1 天 · 抵达帕罗 → 廷布', '飞抵帕罗国际机场，轻松乘车前往首都廷布适应海拔，享用欢迎晚餐。'],
+            ['第 2 天 · 廷布人文 → 普纳卡', '参观大佛像与当地集市，翻越 3100 米多雄拉山口（108 佛塔），下行至温暖的普纳卡河谷。'],
+            ['第 3 天 · 普纳卡宗 → 返回帕罗', '游览不丹最美河畔宗堡、吊桥与田园村庄漫步，午后返回帕罗入住。'],
+            ['第 4 天 · 全天虎穴寺徒步 + 热石浴', '清晨从容出发徒步虎穴寺（往返约 4–5 小时），下午体验不丹传统草药热石浴解乏。', true],
+            ['第 5 天 · 帕罗轻松送机离境', '酒店用完早餐后从容前往帕罗机场，稳妥衔接上午国际航班。']
+          ]
+        },
+        policy: {
+          en: 'Transparent Policy: Bhutan SDF ($100/night) is refundable by the government if visa/trip is cancelled before arrival. Land deposit & flight change terms are shared clearly in writing before payment (no misleading "24h free cancellation").',
+          zh: '透明退改说明：行前取消时，政府 SDF（$100/晚）按官方政策可退；酒店与机票退改规则在付款前书面确认（替换掉原站不切实际的“24 小时免费取消”模板文案）。'
+        }
+      },
+      classic: {
+        title: { en: 'Classic Bhutan Slow Journey (7 Days / 6 Nights)', zh: '不丹经典人文慢旅 7 日游（7 天 6 晚）' },
+        days: {
+          en: [
+            ['Day 1 · Arrive Paro → Thimphu', 'Meet your licensed Jhajin guide at Paro Airport; scenic transfer to Thimphu.'],
+            ['Day 2 · Thimphu Living Heritage', 'National Memorial Chorten, Traditional Arts School, farmers market & optional butter-lamp offering.'],
+            ['Day 3 · Thimphu → Punakha via Dochula Pass', 'Panoramic Himalayan views at Dochula Pass; gentle hike to Chimi Lhakhang fertility temple.'],
+            ['Day 4 · Punakha Valley & Farmhouse Dinner', 'Punakha Dzong, riverside walk, and an authentic family-hosted Bhutanese dinner.'],
+            ['Day 5 · Punakha → Paro Valley', 'Scenic return drive to Paro; visit Paro Rinpung Dzong and try traditional Bhutanese archery.'],
+            ['Day 6 · Full-Day Tiger’s Nest Hike', 'Dedicated full day for Taktsang Monastery at your own pace, plus farewell dinner.', true],
+            ['Day 7 · Departure from Paro', 'Relaxed morning airport transfer with no flight-day rushing.']
+          ],
+          zh: [
+            ['第 1 天 · 抵达帕罗 → 廷布', '持牌向导帕罗接机，沿河谷驶往首都廷布休整。'],
+            ['第 2 天 · 廷布活态文化探索', '国家纪念碑、传统手工艺学院、农贸市场及可选寺庙酥油灯祈福。'],
+            ['第 3 天 · 廷布 → 普纳卡', '经多雄拉山口远眺喜马拉雅雪山，轻徒步探访田野间的奇美拉康。'],
+            ['第 4 天 · 普纳卡河谷与农家晚宴', '深度游览普纳卡宗、田园徒步，晚间体验地道不丹农家晚宴。'],
+            ['第 5 天 · 普纳卡 → 帕罗', '返回帕罗河谷，参观帕罗宗并体验不丹国球——传统射箭。'],
+            ['第 6 天 · 全天专心徒步虎穴寺', '留足一整天按自己的节奏朝圣虎穴寺，晚间告别晚宴。', true],
+            ['第 7 天 · 帕罗送机返程', '轻松早餐后送往帕罗机场，行程张弛有度。']
+          ]
+        },
+        policy: {
+          en: 'Includes: 3★/4★/5★ hotel, private SUV & driver, licensed English guide (Mandarin guide on request), all meals, permits, visa filing & SDF handling.',
+          zh: '包含：自选星级酒店、私家专车与司机、持牌英文导游（可按需协调中文导游）、三餐、区域许可、签证及 SDF 代缴。'
+        }
+      },
+      festival: {
+        title: { en: 'Festival, Luxury & Photography (8–10 Days)', zh: '戒楚节庆 / 摄影与奢华定制（8–10 天）' },
+        days: {
+          en: [
+            ['Days 1–2 · Paro & Thimphu Orientation', 'Gentle acclimatization, monastery visits & cultural briefing with our senior guide.'],
+            ['Days 3–4 · Sacred Tshechu Festival Days', 'Curated timing and respectful vantage points for masked dances & community blessings.'],
+            ['Days 5–7 · Punakha & Phobjikha / Bumthang', 'Venture beyond standard Western valleys into glacial valleys, crane habitats, or ancient temples.'],
+            ['Day 8 · Tiger’s Nest Golden-Hour Hike', 'Early start tailored for photography light and uncrowded trails.', true],
+            ['Day 9 · Leisurely Departure from Paro', 'Morning airport transfer and onward connections via Bangkok, Singapore, or Kathmandu.']
+          ],
+          zh: [
+            ['第 1–2 天 · 帕罗与廷布适应与文化导览', '资深向导全程陪同，温和适应海拔并了解不丹历史与礼仪。'],
+            ['第 3–4 天 · 沉浸式参与戒楚节（Tshechu）', '错峰安排观礼时段，由本地向导深度讲解面具舞背后的佛教寓意。'],
+            ['第 5–7 天 · 普纳卡与富毕卡/布姆唐秘境', '跳出常规西线，深入冰川河谷、黑颈鹤栖息地或布姆唐古寺群。'],
+            ['第 8 天 · 虎穴寺黄金光线晨间徒步', '为摄影与静谧体验专门提前出发，避开人流高峰。', true],
+            ['第 9 天 · 帕罗从容离境', '上午送机，顺利衔接曼谷/新加坡/加德满都返程航班。']
+          ]
+        },
+        policy: {
+          en: 'Peak Festival & 5★ Luxury Tip: Paro/Thimphu Tshechu dates and Amankora/Six Senses rooms book out 3–6 months ahead. Reach out early to lock flights & rooms.',
+          zh: '旺季提示：帕罗/廷布戒楚节及六善/安缦房源通常提前 3–6 个月紧张，建议尽早微信或邮件锁位。'
+        }
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.textContent = el.dataset[lang];
+      });
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const days = Number(document.getElementById('daysRange').value);
+      const nights = days - 1;
+      const adults = Number(document.getElementById('adultsRange').value);
+      const kids = Number(document.getElementById('kidsRange').value);
+      const totalPeople = adults + kids;
+
+      const sdf = (adults * 100 + kids * 50) * nights;
+      const visa = totalPeople * 40;
+      const soloSurcharge = totalPeople === 1 ? 1.25 : 1;
+      const landLow = Math.round(totalPeople * nights * currentTier.rate * 0.92 * soloSurcharge / 10) * 10;
+      const landHigh = Math.round(totalPeople * nights * currentTier.rate * 1.12 * soloSurcharge / 10) * 10;
+      const totalLow = sdf + visa + landLow;
+      const totalHigh = sdf + visa + landHigh;
+      const ppLow = Math.round(totalLow / totalPeople / 10) * 10;
+      const ppHigh = Math.round(totalHigh / totalPeople / 10) * 10;
+
+      const fmt = (n) => '$' + n.toLocaleString('en-US');
+
+      if (currentLang === 'zh') {
+        document.getElementById('daysLabel').textContent = `${days} 天 ${nights} 晚`;
+        document.getElementById('adultsLabel').textContent = `${adults} 位成人`;
+        document.getElementById('kidsLabel').textContent = `${kids} 位儿童`;
+        document.getElementById('sdfFormula').textContent = `成人 $100 × ${nights} 晚 × ${adults}` + (kids ? ` + 儿童 $50 × ${nights} 晚 × ${kids}` : '');
+        document.getElementById('visaFormula').textContent = `$40 × ${totalPeople} 位游客`;
+        const tierNames = { '3star': '3★ 精品舒适', '4star': '4★ 特色度假', '5star': '5★ 顶级奢华' };
+        document.getElementById('landFormula').textContent = `${tierNames[currentTier.id]} · 独立私家团`;
+        document.getElementById('perPersonOut').textContent = `人均约 ${fmt(ppLow)} – ${fmt(ppHigh)} / 人`;
+      } else {
+        document.getElementById('daysLabel').textContent = `${days} Days / ${nights} Nights`;
+        document.getElementById('adultsLabel').textContent = `${adults} ${adults === 1 ? 'Adult' : 'Adults'}`;
+        document.getElementById('kidsLabel').textContent = `${kids} ${kids === 1 ? 'Child' : 'Children'}`;
+        document.getElementById('sdfFormula').textContent = `$100 × ${nights} nights × ${adults}` + (kids ? ` + $50 × ${nights} nights × ${kids}` : '');
+        document.getElementById('visaFormula').textContent = `$40 × ${totalPeople} ${totalPeople === 1 ? 'traveler' : 'travelers'}`;
+        const tierNames = { '3star': '3★ Boutique', '4star': '4★ Heritage', '5star': '5★ Luxury' };
+        document.getElementById('landFormula').textContent = `${tierNames[currentTier.id]} · Private tour`;
+        document.getElementById('perPersonOut').textContent = `≈ ${fmt(ppLow)} – ${fmt(ppHigh)} / person`;
+      }
+
+      document.getElementById('sdfOut').textContent = fmt(sdf);
+      document.getElementById('visaOut').textContent = fmt(visa);
+      document.getElementById('landOut').textContent = `${fmt(landLow)} – ${fmt(landHigh)}`;
+      document.getElementById('totalOut').textContent = `${fmt(totalLow)} – ${fmt(totalHigh)}`;
+    }
+
+    // Event wiring: Language & Redesign Notes
+    document.getElementById('langEn').addEventListener('click', () => applyLanguage('en'));
+    document.getElementById('langZh').addEventListener('click', () => applyLanguage('zh'));
+    document.getElementById('barLangBtn').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'zh' : 'en'));
+
+    const toggleNotesBtn = document.getElementById('toggleNotesBtn');
+    toggleNotesBtn.addEventListener('click', () => {
+      const hidden = document.body.classList.toggle('hide-notes');
+      toggleNotesBtn.setAttribute('aria-pressed', String(!hidden));
+      toggleNotesBtn.dataset.en = hidden ? 'Redesign Notes: OFF' : 'Redesign Notes: ON';
+      toggleNotesBtn.dataset.zh = hidden ? '改版批注：已隐藏' : '改版批注：已开启';
+      toggleNotesBtn.textContent = toggleNotesBtn.dataset[currentLang];
+    });
+
+    // Calculator bindings
+    ['daysRange', 'adultsRange', 'kidsRange'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+    document.querySelectorAll('.tier-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTier = { id: btn.dataset.tier, rate: Number(btn.dataset.rate) };
+        updateCalculator();
+      });
+    });
+
+    document.getElementById('applyEstimateBtn').addEventListener('click', () => {
+      const days = document.getElementById('daysRange').value;
+      const adults = document.getElementById('adultsRange').value;
+      const kids = document.getElementById('kidsRange').value;
+      const total = document.getElementById('totalOut').textContent;
+      const notes = document.getElementById('tripNotes');
+      notes.value = currentLang === 'zh'
+        ? `意向方案：${days} 天，${adults} 位成人${Number(kids) ? ' + ' + kids + ' 位儿童' : ''}，${currentTier.id} 酒店标准，估算总预算 ${total}（含 SDF）。请发我详细行程与精准报价！`
+        : `Estimated plan: ${days} days, ${adults} adult(s)${Number(kids) ? ' + ' + kids + ' child(ren)' : ''}, ${currentTier.id} hotel tier, estimated total ${total} (incl. SDF). Please send a custom itinerary & exact quote.`;
+      document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+      notes.focus();
+    });
+
+    // Native <dialog> Modals + Safari closedby="any" fallback
+    const tourDialog = document.getElementById('tourDialog');
+    const wechatDialog = document.getElementById('wechatDialog');
+
+    document.querySelectorAll('.open-tour').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tour;
+        const item = tourData[key];
+        document.getElementById('tourDialogTitle').textContent = item.title[currentLang];
+        const fixLabel = currentLang === 'zh' ? '已修正：不再与离境日冲突' : 'Fixed: Separate from flight day';
+        const daysHtml = item.days[currentLang].map(([d, desc, isFix]) =>
+          `<li><strong>${d}</strong>${isFix ? `<span class="fix-tag">${fixLabel}</span>` : ''}<br><span style="color:var(--ink-muted)">${desc}</span></li>`
+        ).join('');
+        const ctaText = currentLang === 'zh' ? '用此路线获取报价' : 'Customize This Itinerary';
+        document.getElementById('tourDialogBody').innerHTML = `
+          <ul class="day-list">${daysHtml}</ul>
+          <p style="font-size:0.86rem;background:var(--bg-alt);padding:0.85rem;border-radius:8px;margin:0 0 1.15rem;">${item.policy[currentLang]}</p>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="btn btn-primary btn-sm" id="modalInquireBtn">${ctaText}</button>
+          </div>
+        `;
+        document.getElementById('modalInquireBtn').addEventListener('click', () => {
+          tourDialog.close();
+          document.getElementById('tripNotes').value = item.title[currentLang] + ' — ';
+          document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('tripNotes').focus();
+        });
+        tourDialog.showModal();
+      });
+    });
+
+    document.getElementById('closeTourDialog').addEventListener('click', () => tourDialog.close());
+    document.getElementById('closeWechatDialog').addEventListener('click', () => wechatDialog.close());
+
+    const openWechat = (e) => { if (e) e.preventDefault(); wechatDialog.showModal(); };
+    document.getElementById('heroWechatBtn').addEventListener('click', openWechat);
+    document.getElementById('contactWechatBtn').addEventListener('click', openWechat);
+    document.getElementById('dockWechatBtn').addEventListener('click', openWechat);
+    document.getElementById('footerWechatLink').addEventListener('click', openWechat);
+
+    // Fallback for browsers without <dialog closedby="any"> (Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, dialog); });
+        dialog.addEventListener('pointerup', (e) => { if (pressedOutside && isOutside(e, dialog)) dialog.close(); });
+      }
+    }
+
+    // Accessible post-interaction form validation (ARIA sync + :user-invalid)
+    const form = document.getElementById('inquiryForm');
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.className = 'visually-hidden';
+    document.body.append(announcer);
+
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const syncAria = (el) => {
+      if (!el.matches?.('input, select, textarea')) return;
+      const invalid = CSS.supports('selector(:user-invalid)') ? el.matches(':user-invalid') : !el.validity.valid;
+      el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      linkError(el, invalid);
+    };
+
+    form.querySelectorAll('input, select, textarea').forEach((el) => el.setAttribute('aria-invalid', 'false'));
+    form.addEventListener('blur', (e) => syncAria(e.target), true);
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') syncAria(e.target); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.querySelectorAll('input, select, textarea').forEach((el) => {
+          if (!el.validity.valid) {
+            el.classList.add('user-invalid-fallback');
+            el.setAttribute('aria-invalid', 'true');
+            linkError(el, true);
+          }
+        });
+        const firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) {
+          firstInvalid.focus();
+          const errNode = document.getElementById(firstInvalid.dataset.error);
+          if (errNode) announcer.textContent = errNode.textContent;
+        }
+        return;
+      }
+      document.getElementById('formSuccess').classList.add('show');
+    });
+
+    updateCalculator();
+  </script>
+</body>
+</html>
